@@ -1,0 +1,29 @@
+package employee.management.system;
+
+import java.awt.Color;
+
+import javax.swing.*;
+
+public class View_Employee extends JFrame{
+
+	public View_Employee() {
+		
+		getContentPane().setBackground(new Color(255, 131, 122));
+		JLabel search = new JLabel("Search by employee id");
+		search.setBounds(20, 20, 150, 20);
+		add(search);
+		
+		
+		
+		
+		setSize(900, 700);
+		setLayout(null);
+		setLocation(300, 100);
+		setVisible(true);
+	}
+	
+	
+	public static void main(String[] args) {
+		new View_Employee();
+	}
+}

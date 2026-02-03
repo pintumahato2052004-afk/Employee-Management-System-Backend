@@ -1,0 +1,60 @@
+package employee.management.system;
+
+import java.awt.Choice;
+import java.awt.Font;
+import java.sql.ResultSet;
+
+import javax.swing.*;
+
+public class RemoveEmployee extends JFrame{
+	
+	Choice choiceEMPID;
+
+	public RemoveEmployee() {
+		
+		JLabel lable = new JLabel("Employee ID");
+		lable.setBounds(50, 50, 100, 30);
+		lable.setFont(new Font("Tahoma", Font.BOLD,15));
+		add(lable);
+		
+		choiceEMPID = new Choice();
+		choiceEMPID.setBounds(200, 50, 150, 30);
+		add(choiceEMPID);
+		
+		try {
+			
+			conn c = new conn();
+			ResultSet resultSet = c.statement.executeQuery("select*from employee");
+			
+			while(resultSet.next()) {
+				choiceEMPID.add(resultSet.getString("empID"));
+			}
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		JLabel lableName = new JLabel("Name");
+		lableName.setBounds(50, 100, 100, 30);
+		lableName.setFont(new Font("Tahoma", Font.BOLD,15));
+		add(lableName);
+		
+		JLabel textName = new JLabel();
+		textName.setBounds(200, 100, 100, 30);
+		add(textName);
+		
+		
+		
+		
+		setSize(1000, 400);
+		setLocation(300, 150);
+		setLayout(null);
+		setVisible(true);
+	}
+	
+	
+	
+	public static void main(String[] args) {
+		new RemoveEmployee();
+	}
+}

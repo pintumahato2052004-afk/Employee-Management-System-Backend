@@ -1,0 +1,69 @@
+package employee.management.system;
+
+import java.awt.Choice;
+import java.awt.Color;
+import java.sql.ResultSet;
+
+import javax.swing.*;
+
+import net.proteanit.sql.DbUtils;
+
+public class View_Employee extends JFrame{
+	
+	JTable table;
+	Choice choiceEMP; 
+	JButton search, print, update, back;
+	
+	
+	public View_Employee() {
+		
+		getContentPane().setBackground(new Color(255, 131, 122));
+		JLabel search = new JLabel("Search by employee id");
+		search.setBounds(20, 20, 150, 20);
+		add(search);
+		
+		choiceEMP = new Choice();
+		choiceEMP.setBounds(180, 20, 150, 20);
+		add(choiceEMP);
+		
+		try {
+			conn c = new conn();
+			ResultSet resultSet = c.statement.executeQuery("select*from employee");
+			while(resultSet.next()) {
+				choiceEMP.add(resultSet.getString("empID"));
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		table = new JTable();
+		
+		try {
+			conn c = new conn();
+			ResultSet resultSet = c.statement.executeQuery("select*from employee");
+			table.setModel(DbUtils.resultSetToTableModel(resultSet));
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		
+		JScrollPane jp = new JScrollPane(table);
+		jp.setBounds(0, 100, 900, 600);
+		add(jp);
+		
+		search = new JLabel("Search");
+		search.setBounds(20, 70, 80, 20);
+		add(search);
+		
+		
+		
+		setSize(900, 700);
+		setLayout(null);
+		setLocation(300, 100);
+		setVisible(true);
+	}
+	
+	
+	public static void main(String[] args) {
+		new View_Employee();
+	}
+}
